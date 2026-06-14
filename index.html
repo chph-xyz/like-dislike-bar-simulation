@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Percentage Bar</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            background-color: black;
+            color: white;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 30px;
+            background: #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .left-bar {
+            background: #15ff00;
+            height: 100%;
+            width: 50%;
+            transition: width 0.3s;
+        }
+
+        .right-bar {
+            background: #ff0000;
+            height: 100%;
+            width: 50%;
+            transition: width 0.3s;
+        }
+
+        input {
+            width: 100px;
+            margin-right: 10px;
+        }
+
+        .stats {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Like / Dislike Style Bar</h2>
+
+<label>Value A:</label>
+<input type="number" id="valueA" value="75">
+
+<label>Value B:</label>
+<input type="number" id="valueB" value="25">
+
+<button onclick="updateBar()">Update Bar</button>
+
+<div class="bar-container">
+    <div class="left-bar" id="leftBar"></div>
+    <div class="right-bar" id="rightBar"></div>
+</div>
+
+<div class="stats">
+    <span id="leftText">50%</span> |
+    <span id="rightText">50%</span>
+</div>
+
+<script>
+function updateBar() {
+    const a = Number(document.getElementById('valueA').value);
+    const b = Number(document.getElementById('valueB').value);
+
+    const total = a + b;
+
+    if (total <= 0) {
+        return;
+    }
+
+    const percentA = (a / total) * 100;
+    const percentB = (b / total) * 100;
+
+    document.getElementById('leftBar').style.width = percentA + '%';
+    document.getElementById('rightBar').style.width = percentB + '%';
+
+    document.getElementById('leftText').textContent =
+        `A: ${percentA.toFixed(1)}% (${a})`;
+
+    document.getElementById('rightText').textContent =
+        `B: ${percentB.toFixed(1)}% (${b})`;
+}
+
+updateBar();
+</script>
+
+</body>
+</html>
